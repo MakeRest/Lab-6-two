@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: RegisterScreen()));
+}
+
+class RegisterScreen extends StatefulWidget {
+  RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _passController = TextEditingController();
+  final _passConfirmController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _passController.dispose();
+    _passConfirmController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Регистрация')),
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: _nameController,
+                decoration: InputDecoration(hintText: 'Имя пользователя'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Введите имя';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              TextFormField(
+                controller: _passController,
+                obscureText: true,
+                decoration: InputDecoration(hintText: 'Пароль'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'введите пароль';
+                  }
+                  if (value.length < 6) {
+                    return 'Минимум 6 символов';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              TextFormField(
+                controller: _passConfirmController,
+                obscureText: true,
+                decoration: InputDecoration(hintText: 'подтвердите пароль'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'подтвердите пароль';
+                  }
+                  if (value != _passController.text) {
+                    return 'пароли не совпадают';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Регистрация успешна')),
+                    );
+                  }
+                },
+                child: Text('Зарегистрироваться'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
